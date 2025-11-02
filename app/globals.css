@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Font Family */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+                 "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+                 "Helvetica Neue", sans-serif;
+
+    /* Colors - Local Studios Brand Identity */
+    --color-primary: #ff871e;
+    --color-primary-hover: #e67a1a;
+    --color-dark: #231e2d;
+    --color-light-bg: #f7f7f7;
+    --color-yellow: #eaf936;
+    --color-white: #ffffff;
+    --color-border: #e0e0e0;
+    --color-text-muted: #666666;
+    --color-text-light: #cccccc;
+
+    /* Spacing System */
+    --spacing-container-max: 1200px;
+    --spacing-container-padding: 1.5rem;
+    --spacing-section: 4rem;
+    --spacing-comfortable: 2rem;
+    --spacing-relaxed: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-full: 50%;
+
+    /* Shadows */
+    --shadow-button-hover: 0 4px 12px rgba(255, 135, 30, 0.4);
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+    /* Transitions */
+    --transition-default: all 0.3s ease;
+    --transition-transform: transform 0.3s ease;
+  }
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--color-dark);
+  line-height: 1.6;
+  background-color: var(--color-white);
+}
+
+/* Container Utility */
+.container {
+  max-width: var(--spacing-container-max);
+  margin: 0 auto;
+  padding: 0 var(--spacing-container-padding);
+}

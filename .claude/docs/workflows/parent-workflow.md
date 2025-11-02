@@ -54,6 +54,24 @@ Use `Task` tool:
 
 **IMPORTANT**: ALWAYS tell the subagents in which file to append their output (`.claude/sessions/[session]/communication.md`). If there is no such file yet, they should create it.
 
+**UI WORKFLOW** (when UI/component work needed):
+1. **shadcn-ui-builder** (FIRST):
+   - Implements functional components using shadcn/ui
+   - Uses DEFAULT theme only (no custom styling)
+   - Ensures accessibility + component structure
+
+2. **tailwind-v4-stylist** (AFTER shadcn complete):
+   - ONLY after shadcn components are functional
+   - Applies STYLE_GUIDE.md specifications
+   - Uses Tailwind V4 exclusively for theming
+   - Transforms visual presentation
+
+3. **design-review** (AFTER styling OR after UI changes):
+   - Reviews visual consistency + accessibility
+   - Tests responsive design
+   - Verifies style guide compliance
+   - Can run after each UI change or at end
+
 **Example**:
 ```
 Task tool:
@@ -61,6 +79,24 @@ Task tool:
 - model: sonnet
 - prompt: "Read .claude/sessions/auth-feature/planning.md.
           Design API per task 1. Output to /docs/features/auth/."
+```
+
+**UI Example**:
+```
+1. Task tool:
+   - subagent_type: shadcn-ui-builder
+   - model: sonnet
+   - prompt: "Create login form per task 1. Use default shadcn theme. Output to .claude/sessions/[session]/communication.md"
+
+2. Task tool (ONLY after shadcn complete):
+   - subagent_type: tailwind-v4-stylist
+   - model: sonnet
+   - prompt: "Apply STYLE_GUIDE.md to login form. Output to .claude/sessions/[session]/communication.md"
+
+3. Task tool (after styling):
+   - subagent_type: design-review
+   - model: sonnet
+   - prompt: "Review login form design. Output to .claude/sessions/[session]/communication.md"
 ```
 
 ## Step 5: Review Output
